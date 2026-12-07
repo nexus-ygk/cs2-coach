@@ -29,21 +29,59 @@
         color: var(--x-text); font: var(--type-body); font-family: var(--sans);
       }
       .x-app a { color: var(--x-amber); }
-      .x-header { grid-column: 1 / -1; position: relative; z-index: 2; display: flex; align-items: center; gap: 12px; padding: 10px 16px;
-        background: var(--x-panel); border-bottom: 1px solid var(--x-line); }
-      .x-header::after { content: ""; position: absolute; left: 0; right: 0; bottom: -3px; height: 3px;
+      .x-hero { grid-column: 1 / -1; position: relative; z-index: 2; height: 220px; overflow: hidden; background: var(--x-bg); border-bottom: 1px solid var(--x-line); }
+      .x-hero__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: right center; }
+      .x-hero::before { content: ""; position: absolute; inset: 0; z-index: 1;
+        background: linear-gradient(90deg, #0d1117 0%, rgba(13, 17, 23, .94) 30%, rgba(13, 17, 23, .45) 58%, rgba(13, 17, 23, 0) 82%); }
+      .x-hero::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; z-index: 2;
         background: linear-gradient(90deg, var(--x-amber), var(--x-amber-2) 55%, rgba(222, 155, 53, 0)); }
-      .x-logo { display: flex; align-items: center; gap: 10px; min-width: 0; }
-      .x-logo svg { width: 28px; height: 28px; color: var(--x-amber); flex: none; }
-      .x-logo h1 { margin: 0; font-family: var(--x-head); font-weight: 700; font-size: 24px; line-height: 1; letter-spacing: .16em; text-transform: uppercase; color: var(--x-text); }
+      .x-hero__copy { position: relative; z-index: 2; height: 100%; display: flex; flex-direction: column; justify-content: center; gap: 14px; padding: 0 28px; max-width: 600px; }
+      .x-logo { display: flex; align-items: center; gap: 14px; min-width: 0; }
+      .x-logo svg { width: 44px; height: 44px; color: var(--x-amber); flex: none; }
+      .x-logo h1 { margin: 0; font-family: var(--x-head); font-weight: 700; font-size: 44px; line-height: 1; letter-spacing: .16em; text-transform: uppercase; color: var(--x-text); text-shadow: 0 2px 12px rgba(0, 0, 0, .6); }
       .x-logo h1 b { color: var(--x-amber); font-weight: 700; }
-      .x-tagline { margin: 3px 0 0; font: var(--type-caption); color: var(--x-dim); letter-spacing: .04em; }
+      .x-tagline { margin: 4px 0 0; font: var(--type-label); color: var(--x-dim); letter-spacing: .04em; }
+      .x-hudchips { display: flex; flex-wrap: wrap; gap: 6px; }
+      .x-hudchip { display: inline-flex; align-items: center; gap: 6px; padding: 3px 9px; border: 1px solid rgba(255, 255, 255, .16); border-radius: var(--x-r);
+        background: rgba(13, 17, 23, .72); font-family: var(--x-mono); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--x-text); }
+      .x-live { width: 7px; height: 7px; border-radius: 50%; background: var(--x-green); box-shadow: 0 0 6px var(--x-green); animation: x-beep 2s steps(1) infinite; }
+      .x-hudchip--round { color: var(--x-amber); border-color: rgba(245, 166, 35, .45); }
+      .x-slash { font-family: var(--x-mono); font-weight: 400; color: var(--x-amber); letter-spacing: 0; }
+      .x-label { margin: 0; font-family: var(--x-mono); font-size: 12px; letter-spacing: .14em; color: var(--x-amber); }
+      .x-hud { justify-self: center; display: inline-flex; align-items: stretch; border: 1px solid var(--x-line); border-radius: var(--r-pill); overflow: hidden;
+        background: rgba(13, 17, 23, .92); font-family: var(--x-head); font-weight: 700; box-shadow: 0 2px 10px rgba(0, 0, 0, .4); }
+      .x-hud__side { display: flex; align-items: center; justify-content: center; gap: 6px; min-width: 64px; padding: 2px 14px; font-size: 22px; line-height: 1; font-variant-numeric: tabular-nums; }
+      .x-hud__side small { font-size: 12px; letter-spacing: .14em; opacity: .85; }
+      .x-hud__ct { color: var(--x-ct-ink); background: linear-gradient(90deg, rgba(93, 121, 174, .4), rgba(93, 121, 174, .08)); }
+      .x-hud__t { color: var(--x-t); background: linear-gradient(270deg, rgba(216, 166, 74, .34), rgba(216, 166, 74, .06)); }
+      .x-hud__clock { display: flex; align-items: center; justify-content: center; min-width: 150px; min-height: 38px; padding: 0 12px;
+        border-left: 1px solid var(--x-line); border-right: 1px solid var(--x-line); }
+      .x-hud__time { font-family: var(--x-mono); font-size: 20px; color: var(--x-text); font-variant-numeric: tabular-nums; }
+      .x-hud__bomb { display: none; align-items: center; gap: 6px; color: #ff3b30; font-size: 14px; letter-spacing: .12em; white-space: nowrap; }
+      .x-hud__bomb svg { width: 18px; height: 18px; animation: x-pulse 1s ease-in-out infinite; }
+      .x-app.is-planted .x-hud__time { display: none; }
+      .x-app.is-planted .x-hud__bomb { display: inline-flex; }
+      @keyframes x-pulse { 50% { opacity: .35; transform: scale(.86); } }
+      .x-feed { position: fixed; top: 12px; right: 12px; z-index: 30; display: flex; flex-direction: column; align-items: flex-end; gap: 4px; pointer-events: none; }
+      .x-kill { display: inline-flex; align-items: center; gap: 7px; padding: 4px 10px; background: rgba(13, 17, 23, .8); border: 1px solid rgba(255, 255, 255, .08);
+        border-radius: var(--x-r); font-family: var(--x-head); font-weight: 600; font-size: 15px; letter-spacing: .04em; color: var(--x-text);
+        transition: opacity .4s var(--ease-out), transform .4s var(--ease-out); max-width: min(420px, 80vw); }
+      .x-kill--ours { border-color: #e0302a; box-shadow: inset 0 0 0 1px rgba(224, 48, 42, .35); }
+      .x-kill--err { border-color: #e0302a; color: var(--x-red); }
+      .x-kill svg { height: 14px; width: auto; flex: none; color: var(--x-text); }
+      .x-kill--err svg { color: var(--x-red); }
+      .x-kill .x-k-t { color: var(--x-t); } .x-kill .x-k-ct { color: var(--x-ct-ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .x-kill.is-out { opacity: 0; transform: translateX(14px); }
+      .x-radarrow { display: flex; align-items: center; gap: 12px; }
+      .x-radar { width: 92px; height: 92px; flex: none; }
+      .x-radar__sweep { transform-box: view-box; transform-origin: 50% 50%; animation: x-sweep 4s linear infinite; }
+      @keyframes x-sweep { to { transform: rotate(360deg); } }
       .x-side { grid-row: 2; min-height: 0; border-right: 1px solid var(--x-line); background: rgba(18, 22, 28, .92); overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 14px; }
       .x-drawerhead { display: none; align-items: center; justify-content: space-between; gap: 8px; }
       .x-box { background: var(--x-panel-2); border: 1px solid var(--x-line); border-radius: var(--x-r); padding: 12px; display: flex; flex-direction: column; gap: 8px; }
       .x-box h2, .x-drawerhead h2 { display: flex; align-items: center; gap: 8px; font-family: var(--x-head); font-weight: 700; font-size: 16px; line-height: 1.2; margin: 0;
         color: var(--x-text); text-transform: uppercase; letter-spacing: .14em; }
-      .x-box h2::before { content: ""; width: 3px; height: 14px; background: var(--x-amber); }
+      .x-box h2 small { font: var(--type-caption); color: var(--x-dim); letter-spacing: .04em; text-transform: none; }
       .x-note { font: var(--type-caption); color: var(--x-dim); margin: 0; }
       .x-err { font: var(--type-caption); color: var(--x-red); margin: 0; }
       .x-app input, .x-app select, .x-app textarea {
@@ -90,8 +128,10 @@
       .x-form span { font: var(--type-caption); font-family: var(--x-mono); padding: 2px 6px; border-radius: var(--x-r); }
       .x-w { background-color: #12261a; color: #6ee7a0; }
       .x-l { background-color: #2e1416; color: #ff9a9a; }
-      .x-main { grid-row: 2; display: flex; flex-direction: column; min-height: 0; min-width: 0; }
-      .x-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 12px 16px 10px; border-bottom: 1px solid var(--x-line); background: rgba(13, 17, 23, .85); }
+      .x-main { grid-row: 2; position: relative; display: flex; flex-direction: column; min-height: 0; min-width: 0; }
+      .x-main::after { content: ""; position: absolute; inset: 0; z-index: 3; pointer-events: none;
+        background: repeating-linear-gradient(0deg, rgba(255, 255, 255, .03) 0 1px, transparent 1px 3px); }
+      .x-top { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 8px; padding: 12px 16px 10px; border-bottom: 1px solid var(--x-line); background: rgba(13, 17, 23, .85); }
       .x-status { display: inline-flex; align-items: center; gap: 8px; margin: 0; font-family: var(--x-mono); font-size: 13px; color: var(--x-dim); }
       .x-status::before { content: ""; width: 8px; height: 8px; background: var(--x-green); box-shadow: 0 0 6px var(--x-green); }
       .x-menu { display: none; }
@@ -102,15 +142,26 @@
       .x-welcome h2 b { color: var(--x-amber); }
       .x-welcome p { color: var(--x-dim); margin: 0 0 20px; }
       .x-starters { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px; text-align: left; counter-reset: buy; }
-      .x-starters button { position: relative; background: linear-gradient(180deg, var(--x-panel-2), var(--x-panel)); border: 1px solid var(--x-line); border-radius: var(--x-r);
-        padding: 12px 14px 12px 38px; color: var(--x-text); font: var(--type-label); font-family: var(--sans); cursor: pointer; min-height: 56px; text-align: left; }
-      .x-starters button::before { counter-increment: buy; content: counter(buy); position: absolute; left: 12px; top: 13px; font-family: var(--x-mono); font-size: 12px; color: var(--x-amber); }
+      .x-starters button { position: relative; display: flex; align-items: center; gap: 10px; background: linear-gradient(180deg, var(--x-panel-2), var(--x-panel)); border: 1px solid var(--x-line); border-radius: var(--x-r);
+        padding: 10px 12px; color: var(--x-text); font: var(--type-label); font-family: var(--sans); cursor: pointer; min-height: 56px; text-align: left; }
+      .x-key { flex: none; display: grid; place-items: center; min-width: 20px; height: 20px; border: 1px solid rgba(245, 166, 35, .5); border-radius: var(--x-r);
+        font-family: var(--x-mono); font-size: 12px; color: var(--x-amber); background: #1d1810; }
+      .x-ico { flex: none; width: 30px; height: 22px; color: var(--x-dim); }
       .x-starters button:hover, .x-starters button:focus-visible { border-color: var(--x-amber); box-shadow: inset 0 0 0 1px var(--x-amber); background: #1c1a16; }
+      .x-starters button:hover .x-ico, .x-starters button:focus-visible .x-ico { color: var(--x-amber); }
       .x-msg { position: relative; border-radius: var(--x-r); padding: 12px 16px; line-height: 1.55; overflow-wrap: anywhere; background: var(--x-panel); border: 1px solid var(--x-line); }
-      .x-msg--user { align-self: flex-end; max-width: 85%; background: var(--x-panel-2); border-left: 3px solid var(--x-amber); white-space: pre-wrap; }
+      .x-msg--user { align-self: flex-end; max-width: 85%; background: var(--x-panel-2); border-left: 3px solid var(--x-amber); }
+      .x-msg__text { white-space: pre-wrap; }
       .x-msg--model { border-left: 3px solid var(--x-ct); }
       .x-msg--error { background: rgba(255, 107, 107, .08); border-color: rgba(255, 107, 107, .45); border-left: 3px solid var(--x-red); color: #ffb4b4; }
-      .x-tag { display: inline-block; margin-bottom: 8px; padding: 1px 7px; border: 1px solid rgba(93, 121, 174, .6); background: rgba(93, 121, 174, .18); border-radius: var(--x-r);
+      .x-msg__head { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+      .x-ava { flex: none; display: grid; place-items: center; width: 24px; height: 24px; border-radius: var(--x-r); }
+      .x-ava svg { width: 14px; height: 14px; }
+      .x-ava--ct { background: rgba(93, 121, 174, .25); border: 1px solid var(--x-ct); color: var(--x-ct-ink); }
+      .x-ava--t { background: rgba(216, 166, 74, .2); border: 1px solid var(--x-t); color: var(--x-t); font-family: var(--x-head); font-weight: 700; font-size: 14px; line-height: 1; }
+      .x-stamp { margin-left: auto; font-family: var(--x-mono); font-size: 12px; color: var(--x-dim); white-space: nowrap; }
+      .x-tag.x-tag--t { border-color: rgba(216, 166, 74, .6); background: rgba(216, 166, 74, .14); color: var(--x-t); }
+      .x-tag { display: inline-block; padding: 1px 7px; border: 1px solid rgba(93, 121, 174, .6); background: rgba(93, 121, 174, .18); border-radius: var(--x-r);
         font-family: var(--x-head); font-weight: 700; font-size: 12px; letter-spacing: .16em; color: var(--x-ct-ink); }
       .x-msg h3, .x-msg h4, .x-msg h5 { margin: 12px 0 6px; color: var(--x-amber); font-family: var(--x-head); font-weight: 700; font-size: 17px; letter-spacing: .06em; text-transform: uppercase; }
       .x-msg p { margin: 0 0 8px; } .x-msg ul, .x-msg ol { margin: 0 0 8px; padding-left: 22px; }
@@ -132,9 +183,19 @@
       .x-send { display: flex; align-items: flex-end; gap: 8px; }
       .x-compose textarea { resize: none; max-height: 200px; }
       .x-foot { text-align: center; font: var(--type-caption); color: var(--x-dim); padding: 0 16px 10px; margin: 0; background: rgba(13, 17, 23, .85); }
-      @media (prefers-reduced-motion: reduce) { .x-bomb { animation: none; } }
+      .x-top > .x-row:last-child { justify-self: end; }
+      @media (prefers-reduced-motion: reduce) {
+        .x-bomb, .x-live, .x-radar__sweep, .x-hud__bomb svg { animation: none; }
+        .x-kill { transition: none; }
+      }
       @media (max-width: 860px) {
         .x-app { grid-template-columns: 1fr; }
+        .x-hero { height: 150px; }
+        .x-hero__copy { padding: 0 16px; gap: 10px; }
+        .x-logo svg { width: 32px; height: 32px; }
+        .x-logo h1 { font-size: 30px; }
+        .x-tagline { font: var(--type-caption); }
+        .x-feed { top: 8px; right: 8px; }
         .x-side { position: fixed; inset: 0 auto 0 0; width: min(340px, 90vw); z-index: 10; transform: translateX(-100%); transition: transform var(--dur-quick) var(--ease-out); background: var(--x-panel); }
         .x-app.is-open .x-side { transform: none; box-shadow: 0 0 0 100vmax rgba(0, 0, 0, .55); }
         .x-drawerhead { display: flex; }
@@ -143,9 +204,15 @@
         .x-chip button { min-width: var(--tap); min-height: var(--tap); }
         .x-welcome h2 { font-size: 26px; }
       }
+      @media (max-width: 640px) {
+        .x-top { grid-template-columns: 1fr auto; }
+        .x-hud { grid-column: 1 / -1; grid-row: 1; }
+        .x-hud__clock { min-width: 130px; }
+      }
       @media (max-width: 480px) {
         .x-tagline { display: none; }
-        .x-logo h1 { font-size: 22px; }
+        .x-logo h1 { font-size: 26px; }
+        .x-top .x-label { display: none; }
       }
     </style>
   </head>
@@ -153,27 +220,37 @@
     <div class="page" id="top">
       <main class="main">
         <div class="x-app" id="app">
-          <header class="x-header">
-            <div class="x-logo">
-              <svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square">
-                <path d="M16 3v8M16 21v8M3 16h8M21 16h8" />
-                <circle cx="16" cy="16" r="1.8" fill="currentColor" stroke="none" />
-              </svg>
-              <div>
-                <h1>CS2 <b>Coach</b></h1>
-                <p class="x-tagline">Tactical AI coach · stats via Leetify</p>
+          <header class="x-hero">
+            <img class="x-hero__img" src="cs2-hero.jpg" alt="Two counter-terrorist operators at a sandy archway at sunset" />
+            <div class="x-hero__copy">
+              <div class="x-logo">
+                <svg viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square">
+                  <path d="M16 3v8M16 21v8M3 16h8M21 16h8" />
+                  <circle cx="16" cy="16" r="1.8" fill="currentColor" stroke="none" />
+                </svg>
+                <div>
+                  <h1>CS2 <b>Coach</b></h1>
+                  <p class="x-tagline">Tactical AI coach · stats via Leetify</p>
+                </div>
+              </div>
+              <div class="x-hudchips">
+                <span class="x-hudchip"><i class="x-live" aria-hidden="true"></i>Online</span>
+                <span class="x-hudchip" id="modeChip">Mode: Guest</span>
+                <span class="x-hudchip x-hudchip--round" id="roundChip">Round 1</span>
               </div>
             </div>
           </header>
 
-          <aside class="x-side" id="side" aria-label="Settings and stats">
+          <div class="x-feed" id="feed" aria-hidden="true"></div>
+
+          <aside class="x-side" id="side" aria-label="Loadout and squad intel">
             <div class="x-drawerhead">
-              <h2>Settings</h2>
+              <h2>Loadout</h2>
               <button class="x-btn x-btn--sm" id="closeSide" type="button">Close</button>
             </div>
 
             <section class="x-box" aria-labelledby="h-ai">
-              <h2 id="h-ai">AI mode</h2>
+              <h2 id="h-ai"><span class="x-slash">//</span> Loadout <small>AI mode</small></h2>
               <div class="x-seg" role="radiogroup" aria-labelledby="h-ai">
                 <label><input type="radio" name="aiMode" value="guest" />Guest<small>no sign-in</small></label>
                 <label><input type="radio" name="aiMode" value="puter" />Puter<small>account</small></label>
@@ -210,7 +287,33 @@
             </section>
 
             <section class="x-box" aria-labelledby="h-stats">
-              <h2 id="h-stats">Player stats</h2>
+              <h2 id="h-stats"><span class="x-slash">//</span> Squad intel</h2>
+              <div class="x-radarrow">
+                <svg class="x-radar" viewBox="0 0 100 100" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="x-sweepfill" x1="0" y1="0" x2="1" y2="0">
+                      <stop offset="0" stop-color="#6fbf8a" stop-opacity="0" />
+                      <stop offset="1" stop-color="#6fbf8a" stop-opacity=".45" />
+                    </linearGradient>
+                  </defs>
+                  <circle cx="50" cy="50" r="48" fill="#17221d" stroke="#3a4a42" stroke-width="1.5" />
+                  <circle cx="50" cy="50" r="32" fill="none" stroke="#2c3a33" />
+                  <circle cx="50" cy="50" r="16" fill="none" stroke="#2c3a33" />
+                  <path d="M50 2v96M2 50h96" stroke="#2c3a33" />
+                  <path d="M28 30h14v10h10v-14h18v22h-12v16h-20v-10h-10z" fill="none" stroke="#3f5248" stroke-width="1.2" />
+                  <g class="x-radar__sweep">
+                    <path d="M50 50L50 2A48 48 0 0 1 84 16z" fill="url(#x-sweepfill)" />
+                    <path d="M50 50L84 16" stroke="#8fe0a8" stroke-width="1.2" />
+                  </g>
+                  <circle cx="36" cy="64" r="3" fill="#5d79ae" />
+                  <circle cx="58" cy="72" r="3" fill="#5d79ae" />
+                  <circle cx="44" cy="54" r="3" fill="#5d79ae" />
+                  <circle cx="66" cy="32" r="3" fill="#f5a623" />
+                  <circle cx="74" cy="46" r="3" fill="#f5a623" />
+                  <circle cx="50" cy="50" r="2" fill="#e6edf3" />
+                </svg>
+                <p class="x-note">Load your squad's Leetify profiles. Up to 5 players; their stats are shared with the coach.</p>
+              </div>
               <label class="x-note" for="steamIn">Steam64 ID or steamcommunity.com/profiles/&lt;id&gt; URL</label>
               <input id="steamIn" placeholder="7656119..." />
               <div class="x-row">
@@ -220,15 +323,31 @@
               <p class="x-err" id="statsErr" role="alert"></p>
               <div class="x-row" id="chips"></div>
               <div id="cards" style="display:flex;flex-direction:column;gap:8px"></div>
-              <p class="x-note">Up to 5 players. Their stats are shared with the coach.</p>
             </section>
           </aside>
 
           <section class="x-main">
             <div class="x-top">
               <div class="x-row">
-                <button class="x-btn x-btn--sm x-menu" id="openSide" type="button">☰ Settings</button>
+                <button class="x-btn x-btn--sm x-menu" id="openSide" type="button">☰ Loadout</button>
+                <p class="x-label">// COMMS</p>
                 <p class="x-status" id="modeLine">Guest · free</p>
+              </div>
+              <div class="x-hud" aria-label="Score">
+                <span class="x-hud__side x-hud__ct"><small>CT</small><b id="ctScore">0</b></span>
+                <span class="x-hud__clock">
+                  <span class="x-hud__time" id="timer" aria-hidden="true">1:55</span>
+                  <span class="x-hud__bomb">
+                    <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8">
+                      <rect x="3" y="8" width="18" height="11" rx="1.5" />
+                      <rect x="6" y="11" width="7" height="5" fill="currentColor" stroke="none" />
+                      <circle cx="17" cy="13.5" r="1.6" fill="currentColor" stroke="none" />
+                      <path d="M8 8V5h4M12 5c2 0 3-1 5-1" stroke-linecap="round" />
+                    </svg>
+                    Bomb planted
+                  </span>
+                </span>
+                <span class="x-hud__side x-hud__t"><b id="tScore">0</b><small>T</small></span>
               </div>
               <div class="x-row">
                 <button class="x-btn x-btn--sm" id="exportBtn" type="button">Export .md</button>
@@ -255,7 +374,7 @@
                 </form>
               </div>
             </div>
-            <p class="x-foot">Not affiliated with Valve or Leetify. Stats from Leetify Public API. by w8eyzzz</p>
+            <p class="x-foot">GG WP · built by nexus-ygk · not affiliated with Valve</p>
           </section>
         </div>
       </main>
@@ -285,9 +404,46 @@
           "Mirage A execute with smokes",
           "Eco round: what should we buy?",
         ];
+        var SV = '<svg viewBox="0 0 32 22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">';
+        var ICONS = {
+          smoke: SV + '<rect x="12" y="10" width="8" height="11" rx="1.5"/><path d="M14 10V8h4v2"/><path d="M9 9a4 4 0 0 1 4-6 5 5 0 0 1 9 1 3.5 3.5 0 0 1 2 6"/></svg>',
+          flash: SV + '<rect x="12" y="9" width="8" height="12" rx="1.5"/><path d="M14 9V7h4v2M16 1v3M8 4l2.5 2.5M24 4l-2.5 2.5M6 11h3M23 11h3"/></svg>',
+          molotov: SV + '<path d="M14 8h4v3l2 3v6a1 1 0 0 1-1 1h-6a1 1 0 0 1-1-1v-6l2-3z"/><path d="M16 8c-2-2 0-4 0-6 2 2 3 3 1 6"/></svg>',
+          rifle: SV + '<path d="M1 9h18l2-2h6v2h4v2H21l-2 1h-3l-1 6h-4l1-6H8l-2 4H3l1-5H1z"/></svg>',
+          scope: SV + '<circle cx="16" cy="11" r="9"/><circle cx="16" cy="11" r="1" fill="currentColor"/><path d="M16 2v5M16 15v5M7 11h5M20 11h5"/></svg>',
+          pistol: SV + '<path d="M6 5h20v5H16l-1 2h-3l-2 8H5l2-8H6z"/><path d="M12 12l1 3"/></svg>',
+          kevlar: SV + '<path d="M11 2l5 3 5-3 5 4-2 4v10H8V10L6 6z"/><path d="M16 5v15M8 13h16"/></svg>',
+          defuse: SV + '<path d="M10 2l6 9 6-9"/><path d="M13 13l-3 7M19 13l3 7"/><circle cx="16" cy="12" r="1.5" fill="currentColor"/><path d="M5 20h22"/></svg>',
+        };
+        var STARTER_ICONS = ["defuse", "rifle", "pistol", "smoke", "kevlar", "scope", "molotov", "flash"];
+        var KF_RIFLE = '<svg viewBox="0 0 32 14" aria-hidden="true" fill="currentColor"><path d="M1 5h18l2-2h6v2h4v2H21l-2 1h-3l-1 5h-4l1-5H8l-2 3H3l1-4H1z"/></svg>';
+        var KF_HEAD = '<svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="8" cy="7" r="5"/><path d="M5 15h6M8 4v2M8 8v2M5 7h2M9 7h2"/></svg>';
+        var KF_SKULL = '<svg viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><path d="M8 1a6 6 0 0 0-6 6c0 2 1 3 2 4v3h2v-2h1v2h2v-2h1v2h2v-3c1-1 2-2 2-4a6 6 0 0 0-6-6zM5.5 6a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3zm5 0a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3z"/></svg>';
+        var CT_CHEVRON = '<svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 7l5-4 5 4M3 13l5-4 5 4"/></svg>';
         var history = []; // {role:'user'|'model', text}
         var players = [];
         var busy = false;
+
+        /* ---------- HUD ---------- */
+        var ROUND_TIME = 115, timeLeft = ROUND_TIME, round = 1, tScore = 0, ctScore = 0;
+        function fmt(s) { return Math.floor(s / 60) + ":" + ("0" + (s % 60)).slice(-2); }
+        function stamp() { return "R" + round + " · " + fmt(timeLeft); }
+        function updateHud() {
+          $("tScore").textContent = tScore; $("ctScore").textContent = ctScore;
+          $("roundChip").textContent = "Round " + round;
+        }
+        setInterval(function () { timeLeft = timeLeft <= 0 ? ROUND_TIME : timeLeft - 1; $("timer").textContent = fmt(timeLeft); }, 1000);
+        function feed(cls, parts) {
+          var box = $("feed"), row = document.createElement("div");
+          row.className = "x-kill" + (cls ? " " + cls : "");
+          parts.forEach(function (p) {
+            if (p.svg) { var s = document.createElement("span"); s.style.display = "inline-flex"; s.innerHTML = p.svg; row.appendChild(s); }
+            else { var t = document.createElement("span"); if (p.cls) t.className = p.cls; t.textContent = p.text; row.appendChild(t); }
+          });
+          box.appendChild(row);
+          while (box.children.length > 4) box.removeChild(box.firstChild);
+          setTimeout(function () { row.classList.add("is-out"); setTimeout(function () { row.remove(); }, 450); }, 4000);
+        }
 
         /* ---------- settings ---------- */
         $("apiKey").value = store.get("cs2coach_key");
@@ -309,6 +465,7 @@
           $("guestBox").hidden = mode !== "guest";
           $("puterBox").hidden = mode !== "puter";
           $("geminiBox").hidden = mode !== "gemini";
+          $("modeChip").textContent = "Mode: " + mode;
           $("modeLine").textContent = mode === "gemini" ? "Gemini · " + $("gModel").value : mode === "puter" ? "Puter · " + $("model").value : "Guest · free";
           if (mode === "puter") renderAuth();
         }
@@ -445,6 +602,7 @@
           players = players.filter(function (x) { return x.steam64_id !== p.steam64_id; });
           if (players.length >= 5) { $("statsErr").textContent = "Up to 5 players. Remove one first."; return; }
           players.push(p); renderPlayers();
+          feed("", [{ text: p.name, cls: "x-k-ct" }, { text: "joined the team" }]);
         }
         $("loadBtn").addEventListener("click", function () {
           var m = $("steamIn").value.match(/(\d{17})/);
@@ -482,8 +640,11 @@
           msgs.innerHTML = "";
           var w = document.createElement("div"); w.className = "x-welcome";
           w.innerHTML = "<h2>Level up with <b>CS2 Coach</b></h2><p>Load your Leetify stats in the sidebar, then ask anything about aim, utility, economy or strats.</p><div class='x-starters'></div>";
-          STARTERS.forEach(function (t) {
-            var b = document.createElement("button"); b.type = "button"; b.textContent = t;
+          STARTERS.forEach(function (t, i) {
+            var b = document.createElement("button"); b.type = "button";
+            b.innerHTML = "<span class='x-key' aria-hidden='true'>" + (i + 1) + "</span><span class='x-ico'>" + ICONS[STARTER_ICONS[i]] + "</span><span></span>";
+            b.lastChild.textContent = t;
+            b.setAttribute("aria-keyshortcuts", String(i + 1));
             b.onclick = function () { send(t); };
             w.lastChild.appendChild(b);
           });
@@ -493,10 +654,15 @@
           var w = msgs.querySelector(".x-welcome"); if (w) w.remove();
           var d = document.createElement("div");
           d.className = "x-msg x-msg--" + role;
-          if (role === "model") {
-            var tag = document.createElement("span"); tag.className = "x-tag"; tag.textContent = "COACH";
-            var body = document.createElement("div"); body.innerHTML = md(text);
-            d.appendChild(tag); d.appendChild(body); d.body = body;
+          if (role === "model" || role === "user") {
+            var head = document.createElement("div"); head.className = "x-msg__head";
+            head.innerHTML = role === "model"
+              ? "<span class='x-ava x-ava--ct' aria-hidden='true'>" + CT_CHEVRON + "</span><span class='x-tag'>COACH</span><span class='x-stamp'></span>"
+              : "<span class='x-ava x-ava--t' aria-hidden='true'>T</span><span class='x-tag x-tag--t'>YOU</span><span class='x-stamp'></span>";
+            d.stamp = head.lastChild; d.stamp.textContent = stamp();
+            var body = document.createElement("div");
+            if (role === "model") body.innerHTML = md(text); else { body.className = "x-msg__text"; body.textContent = text; }
+            d.appendChild(head); d.appendChild(body); d.body = body;
           } else { d.textContent = text; d.body = d; }
           msgs.appendChild(d); scroll(); return d;
         }
@@ -512,7 +678,7 @@
           }
           scroll();
         }
-        var LIMIT_MSG = "Free guest limit reached (100 replies a day per network, resets at 00:00 UTC). Switch to Puter (free account) or your own Gemini key in Settings.";
+        var LIMIT_MSG = "Free guest limit reached (100 replies a day per network, resets at 00:00 UTC). Switch to Puter (free account) or your own Gemini key in Loadout.";
         var PUTER_AUTH_MSG = "Puter sign-in was closed or blocked. Allow popups for this site and click Sign in, or switch back to Guest mode.";
         function errInfo(e) {
           var msg = e && (e.message || (e.error && (e.error.message || e.error)) || e.code);
@@ -529,7 +695,7 @@
         function showError(e, m) {
           if (m === "guest") {
             if (e && e.kind === "limit") return errorBubble(LIMIT_MSG, [["Switch to Puter", toPuter]]);
-            return errorBubble("The free guest coach couldn't answer" + (e && e.status ? " (error " + e.status + ")" : "") + ". Try again, or switch to Puter or your own Gemini key in Settings.", [["Switch to Puter", toPuter]]);
+            return errorBubble("The free guest coach couldn't answer" + (e && e.status ? " (error " + e.status + ")" : "") + ". Try again, or switch to Puter or your own Gemini key in Loadout.", [["Switch to Puter", toPuter]]);
           }
           if (m === "puter" && isPuterAuth(e)) {
             return errorBubble(PUTER_AUTH_MSG + (inFrame ? " Open this page in its own tab for Puter sign-in." : ""), [["Sign in", function () { openSettings(); signIn(); }], ["Switch to Guest", toGuest]]);
@@ -616,6 +782,8 @@
           $("app").classList.remove("is-open");
           history.push({ role: "user", text: text });
           bubble("user", text);
+          tScore++; updateHud();
+          $("app").classList.add("is-planted");
           var el = bubble("model", "");
           el.body.innerHTML = "<span class='x-typing'><i class='x-bomb' aria-hidden='true'></i>Coach is thinking…</span>";
           var m = mode;
@@ -626,12 +794,17 @@
             else { reply = await callGuest(); el.body.innerHTML = md(reply); }
             history.push({ role: "model", text: reply });
             addCopy(el, reply);
+            el.stamp.textContent = stamp();
+            ctScore++; round++; updateHud();
+            feed("x-kill--ours", [{ text: "YOU", cls: "x-k-t" }, { svg: KF_RIFLE }, { svg: KF_HEAD }, { text: text.split(/\s+/).slice(0, 3).join(" "), cls: "x-k-ct" }]);
           } catch (e) {
             el.remove();
             history.pop();
             showError(e, m);
             if (m === "puter") renderAuth();
+            feed("x-kill--err", [{ text: "Coach" }, { svg: KF_SKULL }, { text: "Connection" }]);
           }
+          $("app").classList.remove("is-planted");
           scroll();
           busy = false; $("send").disabled = false; $("input").focus();
         }
@@ -642,7 +815,16 @@
         });
         function autosize() { var t = $("input"); t.style.height = "auto"; t.style.height = Math.min(t.scrollHeight, 200) + "px"; }
         $("input").addEventListener("input", autosize);
-        $("newChat").addEventListener("click", function () { if (busy) return; history = []; welcome(); });
+        $("newChat").addEventListener("click", function () { if (busy) return; history = []; round = 1; tScore = 0; ctScore = 0; updateHud(); welcome(); });
+        document.addEventListener("keydown", function (e) {
+          if (e.ctrlKey || e.metaKey || e.altKey || e.isComposing || busy || !/^[1-8]$/.test(e.key)) return;
+          var a = document.activeElement, inp = $("input");
+          if (a && a !== inp && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)) return;
+          if (inp.value) return;
+          var b = msgs.querySelectorAll(".x-starters button")[Number(e.key) - 1];
+          if (!b) return;
+          e.preventDefault(); b.click();
+        });
         $("exportBtn").addEventListener("click", function () {
           var eb = this;
           if (!history.length) {
