@@ -7,3 +7,4 @@ Free AI chat for Counter-Strike 2: load Leetify stats for you and your squad, th
 - Stats from the Leetify Public API (players must be on Leetify).
 
 Not affiliated with Valve or Leetify. by w8eyzzz
+
