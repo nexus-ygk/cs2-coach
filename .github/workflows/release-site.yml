@@ -1,0 +1,23 @@
+name: Attach site zip to release
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: write
+
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Zip site files
+        run: |
+          ZIP="${{ github.event.repository.name }}-site-${{ github.event.release.tag_name }}.zip"
+          zip -r "$ZIP" . -x '.git/*' -x '.github/*'
+          echo "ZIP=$ZIP" >> "$GITHUB_ENV"
+      - name: Upload to release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh release upload "${{ github.event.release.tag_name }}" "$ZIP" --clobber

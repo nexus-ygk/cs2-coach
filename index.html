@@ -240,6 +240,16 @@
         .x-logo h1 { font-size: 26px; }
         .x-top .x-label { display: none; }
       }
+      .x-details { margin-top: 10px; }
+      .x-details summary { cursor: pointer; font: var(--type-caption); color: var(--x-amber); list-style: none; }
+      .x-details summary::-webkit-details-marker { display: none; }
+      .x-details summary::before { content: "▸ "; }
+      .x-details[open] summary::before { content: "▾ "; }
+      .x-mgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 8px; margin-top: 8px; }
+      .x-mgrid label { display: flex; flex-direction: column; gap: 3px; font: var(--type-caption); color: var(--x-dim); min-width: 0; }
+      .x-mgrid label.x-wide { grid-column: 1 / -1; }
+      .x-mgrid input { width: 100%; min-width: 0; }
+      .x-ok { font: var(--type-caption); color: var(--x-green); margin: 0; }
     </style>
   </head>
   <body>
@@ -283,7 +293,8 @@
                 <label><input type="radio" name="aiMode" value="gemini" />Gemini<small>my key</small></label>
               </div>
               <div id="guestBox">
-                <p class="x-note">Free, no sign-in, no key. Up to 100 replies a day per network, resets at 00:00 UTC.</p>
+                <p class="x-note">Free, no sign-in, no key (via Pollinations). Limited to about 1 reply every 45 seconds per network, and the free service is sometimes unavailable. If it fails, use Puter (free account) or your own free Gemini key.</p>
+                <p class="x-err" id="guestDown" hidden>The free guest service isn't answering right now. Switch to Puter (free account sign-in) or Gemini (free key from Google AI Studio).</p>
               </div>
               <div id="puterBox" hidden>
                 <p class="x-err" id="puterBlocked" hidden>Puter couldn't load here. Use Guest mode or your own Gemini key.</p>
@@ -301,14 +312,14 @@
               <div id="geminiBox" hidden>
                 <label class="x-note" for="apiKey">Gemini API key · <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener">Get a free key</a></label>
                 <input id="apiKey" type="password" autocomplete="off" placeholder="AIza..." />
-                <p class="x-note">Your key stays in your browser and is only sent to Google</p>
+                <p class="x-note">Your key is kept in memory for this tab only (never saved) and is only sent to Google.</p>
                 <label class="x-note" for="gModel">Gemini model</label>
                 <select id="gModel">
                   <option value="gemini-2.5-flash">gemini-2.5-flash</option>
                   <option value="gemini-2.5-flash-lite">gemini-2.5-flash-lite</option>
                   <option value="gemini-2.5-pro">gemini-2.5-pro</option>
                 </select>
-                <div class="x-row"><button class="x-btn x-btn--sm" id="saveKey" type="button">Save</button><span class="x-note" id="saveMsg"></span></div>
+                <div class="x-row"><button class="x-btn x-btn--sm" id="saveKey" type="button">Use key</button><span class="x-note" id="saveMsg"></span></div>
               </div>
             </section>
 
@@ -346,6 +357,30 @@
                 <button class="x-btn x-btn--amber x-btn--sm" id="loadBtn" type="button">Load</button>
                 <button class="x-btn x-btn--sm" id="sampleBtn" type="button">Try sample</button>
               </div>
+              <details class="x-details" id="lkBox">
+                <summary>Leetify API key (needed for Load)</summary>
+                <p class="x-note" style="margin-top:6px">Leetify's public API now needs a free key: <a href="https://leetify.com/app/developer" target="_blank" rel="noopener">get one here</a>. It's kept in memory for this tab only (never saved) and is only sent to Leetify.</p>
+                <input id="leetKey" type="password" autocomplete="off" placeholder="Paste your Leetify key" aria-label="Leetify API key" style="margin-top:6px" />
+                <div class="x-row" style="margin-top:6px"><button class="x-btn x-btn--sm" id="leetKeyBtn" type="button">Use &amp; test key</button><span class="x-note" id="leetKeyMsg" role="status"></span></div>
+              </details>
+              <details class="x-details" id="manualBox">
+                <summary>No key? Enter stats manually</summary>
+                <p class="x-note" style="margin-top:6px">Copy the numbers from your Leetify or FACEIT profile. Leave anything you don't know blank.</p>
+                <form class="x-mgrid" id="manualForm">
+                  <label class="x-wide">Name<input id="mName" placeholder="Your nickname" maxlength="32" /></label>
+                  <label>Premier<input id="mPremier" type="number" min="0" max="40000" placeholder="15000" /></label>
+                  <label>FACEIT level<input id="mFaceit" type="number" min="1" max="10" placeholder="5" /></label>
+                  <label>Win rate %<input id="mWin" type="number" min="0" max="100" step="0.1" placeholder="52" /></label>
+                  <label>Matches<input id="mMatches" type="number" min="0" placeholder="400" /></label>
+                  <label>Leetify aim<input id="mAim" type="number" min="0" max="100" step="0.1" placeholder="60" /></label>
+                  <label>Positioning<input id="mPos" type="number" min="0" max="100" step="0.1" placeholder="55" /></label>
+                  <label>Utility<input id="mUtil" type="number" min="0" max="100" step="0.1" placeholder="50" /></label>
+                  <label>HS %<input id="mHs" type="number" min="0" max="100" step="0.1" placeholder="25" /></label>
+                  <label>Reaction ms<input id="mReact" type="number" min="100" max="2000" placeholder="550" /></label>
+                  <label>Counter-strafe %<input id="mCs" type="number" min="0" max="100" step="0.1" placeholder="70" /></label>
+                  <div class="x-row x-wide" style="grid-column:1/-1"><button class="x-btn x-btn--amber x-btn--sm" type="submit">Add to squad</button></div>
+                </form>
+              </details>
               <p class="x-err" id="statsErr" role="alert"></p>
               <div class="x-row" id="chips"></div>
               <div id="cards" style="display:flex;flex-direction:column;gap:8px"></div>
@@ -393,6 +428,7 @@
                   <button type="button" data-map="Ancient">Ancient</button>
                   <button type="button" data-map="Anubis">Anubis</button>
                   <button type="button" data-map="Train">Train</button>
+                  <button type="button" data-map="Overpass">Overpass</button>
                 </div>
                 <form class="x-send" id="form">
                   <textarea id="input" rows="1" placeholder="Ask your coach… (Enter to send, Shift+Enter for a new line)" aria-label="Message"></textarea>
@@ -400,7 +436,7 @@
                 </form>
               </div>
             </div>
-            <p class="x-foot">GG WP · built by nexus-ygk · not affiliated with Valve</p>
+            <p class="x-foot">CS2 Coach v1.4.0 · GG WP · built by nexus-ygk · not affiliated with Valve or Leetify</p>
           </section>
         </div>
       </main>
@@ -472,7 +508,9 @@
         }
 
         /* ---------- settings ---------- */
-        $("apiKey").value = store.get("cs2coach_key");
+        // API keys live only in memory (never localStorage). Clear any key an older version saved.
+        try { localStorage.removeItem("cs2coach_key"); } catch (e) {}
+        var keys = { gemini: "", leetify: "" };
         $("gModel").value = store.get("cs2coach_gmodel") || "gemini-2.5-flash";
         $("model").value = store.get("cs2coach_model") || "gemini-3.5-flash-lite";
         if (!$("model").value) $("model").value = "gemini-3.5-flash-lite";
@@ -499,9 +537,9 @@
         $("model").addEventListener("change", function () { store.set("cs2coach_model", this.value); updateMode(); });
         $("gModel").addEventListener("change", function () { store.set("cs2coach_gmodel", this.value); updateMode(); });
         $("saveKey").addEventListener("click", function () {
-          store.set("cs2coach_key", $("apiKey").value.trim());
+          keys.gemini = $("apiKey").value.trim();
           store.set("cs2coach_gmodel", $("gModel").value);
-          $("saveMsg").textContent = "Saved";
+          $("saveMsg").textContent = keys.gemini ? "Key ready (this tab only)" : "Key cleared";
           setTimeout(function () { $("saveMsg").textContent = ""; }, 1500);
           updateMode();
         });
@@ -580,14 +618,14 @@
         function summary(p) {
           var r = p.ranks || {}, rt = p.rating || {}, s = p.stats || {};
           var rec = (p.recent_matches || []).slice(0, 10).map(function (m) { return (m.outcome === "win" ? "W" : m.outcome === "tie" ? "T" : "L") + " " + mapName(m.map_name); }).join(", ");
-          return "- " + p.name + " (Steam64 " + p.steam64_id + "): Premier " + num(r.premier) + ", FACEIT level " + num(r.faceit) +
-            ", win rate " + num((p.winrate || 0) * 100, 1) + "%, " + num(p.total_matches) + " matches. Leetify aim " + num(rt.aim, 1) +
+          return "- " + p.name + (p.manual ? " (stats entered manually)" : " (Steam64 " + p.steam64_id + ")") + ": Premier " + num(r.premier) + ", FACEIT level " + num(r.faceit) +
+            ", win rate " + (p.winrate === null || p.winrate === undefined ? "–" : num(p.winrate * 100, 1)) + "%, " + num(p.total_matches) + " matches. Leetify aim " + num(rt.aim, 1) +
             ", positioning " + num(rt.positioning, 1) + ", utility " + num(rt.utility, 1) + ". HS% " + num(s.accuracy_head, 1) +
             ", reaction time " + num(s.reaction_time_ms) + " ms, counter-strafe " + num(s.counter_strafing_good_shots_ratio, 1) +
             "%, spray accuracy " + num(s.spray_accuracy, 1) + "%, preaim " + num(s.preaim, 1) + "°, CT opening duel " + num(s.ct_opening_duel_success_percentage, 1) +
             "%, T opening duel " + num(s.t_opening_duel_success_percentage, 1) + "%, flash leading to kill " + num(s.flashbang_leading_to_kill, 1) +
             "%, traded deaths " + num(s.traded_deaths_success_percentage, 1) + "%, unused utility on death " + num(s.utility_on_death_avg) +
-            ". Last 10: " + (rec || "none") + ".";
+            ". Last 10: " + (rec || "not available") + ".";
         }
         function tier(v) {
           if (!v || v < 5000) return "#b0b8c4";
@@ -598,7 +636,9 @@
           if (v < 30000) return "#ff4d4d";
           return "#ffcc33";
         }
+        function saveSquad() { try { localStorage.setItem("cs2coach_squad", JSON.stringify(players)); } catch (e) {} }
         function renderPlayers() {
+          saveSquad();
           $("chips").innerHTML = ""; $("cards").innerHTML = "";
           players.forEach(function (p, i) {
             var chip = document.createElement("span");
@@ -606,11 +646,12 @@
             chip.innerHTML = "<span></span><button type='button' aria-label='Remove'>×</button>";
             chip.firstChild.textContent = p.name;
             chip.lastChild.onclick = function () { players.splice(i, 1); renderPlayers(); };
+            chip.lastChild.setAttribute("aria-label", "Remove " + p.name);
             $("chips").appendChild(chip);
             var r = p.ranks || {}, rt = p.rating || {}, s = p.stats || {};
             var c = document.createElement("div"); c.className = "x-card";
             var cells = [["FACEIT", r.faceit ? "Lvl " + r.faceit : "–"],
-              ["Win rate", num((p.winrate || 0) * 100, 1) + "%"], ["Matches", p.total_matches ? Number(p.total_matches).toLocaleString() : "–"],
+              ["Win rate", (p.winrate === null || p.winrate === undefined ? "–" : num(p.winrate * 100, 1)) + "%"], ["Matches", p.total_matches ? Number(p.total_matches).toLocaleString() : "–"],
               ["Aim", num(rt.aim)], ["Positioning", num(rt.positioning)], ["Utility", num(rt.utility)], ["HS%", num(s.accuracy_head, 1) + "%"],
               ["Reaction", num(s.reaction_time_ms) + " ms"], ["Counter-strafe", num(s.counter_strafing_good_shots_ratio, 1) + "%"]];
             var prem = Number(r.premier) || 0;
@@ -630,16 +671,74 @@
           players.push(p); renderPlayers();
           feed("", [{ text: p.name, cls: "x-k-ct" }, { text: "joined the team" }]);
         }
+        var LEET = "https://api-public.cs-prod.leetify.com";
+        function leetHeaders() { return keys.leetify ? { Authorization: "Bearer " + keys.leetify } : {}; }
         $("loadBtn").addEventListener("click", function () {
-          var m = $("steamIn").value.match(/(\d{17})/);
-          if (!m) { $("statsErr").textContent = "Enter a 17-digit Steam64 ID or a steamcommunity.com/profiles/<id> URL."; return; }
+          var raw = $("steamIn").value.trim();
+          var m = raw.match(/(\d{17})/);
+          if (!m) {
+            $("statsErr").textContent = /steamcommunity\.com\/id\//i.test(raw)
+              ? "Custom Steam URLs (/id/name) can't be read here. Open your Steam profile, copy the 17-digit Steam64 ID (steamid.io shows it) and paste that."
+              : "Enter a 17-digit Steam64 ID or a steamcommunity.com/profiles/<id> URL.";
+            return;
+          }
           if (players.length >= 5 && !players.some(function (x) { return x.steam64_id === m[1]; })) { $("statsErr").textContent = "Up to 5 players. Remove one first."; return; }
           var btn = this; btn.disabled = true; btn.textContent = "Loading…"; $("statsErr").textContent = "";
-          fetch("https://api-public.cs-prod.leetify.com/v3/profile?steam64_id=" + m[1])
-            .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-            .then(function (d) { if (!d || !d.name) throw new Error("empty"); d.steam64_id = d.steam64_id || m[1]; addPlayer(d); $("steamIn").value = ""; })
-            .catch(function () { $("statsErr").textContent = "This player isn't on Leetify or is private. Sign up free at leetify.com."; })
+          fetch(LEET + "/v3/profile?steam64_id=" + m[1], { headers: leetHeaders() })
+            .then(function (r) {
+              if (r.status === 401 || r.status === 403) { var e = new Error("key"); e.kind = "key"; throw e; }
+              if (r.status === 429) { var e2 = new Error("rate"); e2.kind = "rate"; throw e2; }
+              if (!r.ok) { var e3 = new Error(String(r.status)); e3.kind = r.status === 404 ? "missing" : "http"; throw e3; }
+              return r.json();
+            })
+            .then(function (d) { if (!d || !d.name) { var e = new Error("empty"); e.kind = "missing"; throw e; } d.steam64_id = d.steam64_id || m[1]; addPlayer(d); $("steamIn").value = ""; })
+            .catch(function (e) {
+              var k = e && e.kind;
+              if (k === "key") {
+                $("statsErr").textContent = keys.leetify
+                  ? "Leetify rejected that API key. Check it under 'Leetify API key', or enter stats manually."
+                  : "Leetify needs a free API key to load stats. Add one under 'Leetify API key', or enter your stats manually.";
+                $("lkBox").open = true;
+              } else if (k === "rate") {
+                $("statsErr").textContent = "Leetify is rate-limiting requests. Wait a minute and try again.";
+              } else if (k === "missing") {
+                $("statsErr").textContent = "This player isn't on Leetify or their profile is private. Sign up free at leetify.com, or enter stats manually.";
+              } else {
+                $("statsErr").textContent = "Couldn't reach Leetify (" + ((e && e.message) || "network error") + "). Try again, or enter stats manually.";
+              }
+            })
             .finally(function () { btn.disabled = false; btn.textContent = "Load"; });
+        });
+        $("leetKeyBtn").addEventListener("click", function () {
+          var btn = this, k = $("leetKey").value.trim(), msg = $("leetKeyMsg");
+          keys.leetify = k; msg.className = "x-note";
+          if (!k) { msg.textContent = "Key cleared."; return; }
+          btn.disabled = true; msg.textContent = "Testing…";
+          fetch(LEET + "/api-key/validate", { headers: leetHeaders() })
+            .then(function (r) {
+              if (r.ok) { msg.className = "x-ok"; msg.textContent = "Key works (kept for this tab only)."; }
+              else if (r.status === 401) { msg.className = "x-err"; msg.textContent = "Leetify says this key is invalid."; }
+              else { msg.textContent = "Couldn't verify (HTTP " + r.status + "). The key will still be used."; }
+            })
+            .catch(function () { msg.textContent = "Couldn't reach Leetify to verify. The key will still be used."; })
+            .finally(function () { btn.disabled = false; });
+        });
+        $("leetKey").addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); $("leetKeyBtn").click(); } });
+        function fnum(id) { var v = $(id).value.trim(); if (v === "") return null; var n = Number(v); return isFinite(n) ? n : null; }
+        $("manualForm").addEventListener("submit", function (e) {
+          e.preventDefault();
+          var name = $("mName").value.trim();
+          if (!name) { $("statsErr").textContent = "Give the manual player a name."; $("mName").focus(); return; }
+          var win = fnum("mWin");
+          addPlayer({
+            name: name, steam64_id: "manual-" + name.toLowerCase(), manual: true,
+            winrate: win === null ? null : win / 100, total_matches: fnum("mMatches"),
+            ranks: { premier: fnum("mPremier"), faceit: fnum("mFaceit") },
+            rating: { aim: fnum("mAim"), positioning: fnum("mPos"), utility: fnum("mUtil") },
+            stats: { accuracy_head: fnum("mHs"), reaction_time_ms: fnum("mReact"), counter_strafing_good_shots_ratio: fnum("mCs") },
+            recent_matches: [],
+          });
+          this.reset();
         });
         $("steamIn").addEventListener("keydown", function (e) { if (e.key === "Enter") $("loadBtn").click(); });
         $("sampleBtn").addEventListener("click", function () { addPlayer(JSON.parse($("sample").textContent)); });
@@ -704,7 +803,9 @@
           }
           scroll();
         }
-        var LIMIT_MSG = "Free guest limit reached (100 replies a day per network, resets at 00:00 UTC). Switch to Puter (free account) or your own Gemini key in Loadout.";
+        var LIMIT_MSG = "Free guest limit reached (about 1 reply every 45 seconds per network). Wait a moment and Retry, or switch to Puter (free account) or your own Gemini key in Loadout.";
+        var GUEST_DOWN_MSG = "The free guest service (Pollinations) is refusing requests from this site right now, so Guest mode can't answer. Switch to Puter (free account sign-in, no key) or Gemini (free key from Google AI Studio) in Loadout.";
+        function toGemini() { setMode("gemini"); openSettings(); }
         var PUTER_AUTH_MSG = "Puter sign-in was closed or blocked. Allow popups for this site and click Sign in, or switch back to Guest mode.";
         function errInfo(e) {
           var msg = e && (e.message || (e.error && (e.error.message || e.error)) || e.code);
@@ -718,16 +819,19 @@
         function openSettings() { if (window.matchMedia && window.matchMedia("(max-width: 860px)").matches) $("app").classList.add("is-open"); }
         function toPuter() { setMode("puter"); openSettings(); }
         function toGuest() { setMode("guest"); }
+        var lastFailed = "";
+        function retryBtn() { return ["Retry", function () { var b = this; var box = b.closest(".x-msg"); if (box) { var prev = box.previousElementSibling; if (prev && prev.classList.contains("x-msg--user")) prev.remove(); box.remove(); } send(lastFailed); }]; }
         function showError(e, m) {
           if (m === "guest") {
-            if (e && e.kind === "limit") return errorBubble(LIMIT_MSG, [["Switch to Puter", toPuter]]);
-            return errorBubble("The free guest coach couldn't answer" + (e && e.status ? " (error " + e.status + ")" : "") + ". Try again, or switch to Puter or your own Gemini key in Loadout.", [["Switch to Puter", toPuter]]);
+            if (e && e.kind === "limit") return errorBubble(e.wait ? LIMIT_MSG.replace("Wait a moment", "Wait " + e.wait + " seconds") : LIMIT_MSG, [retryBtn(), ["Switch to Puter", toPuter], ["Use Gemini key", toGemini]]);
+            if (e && e.kind === "down") { $("guestDown").hidden = false; return errorBubble(GUEST_DOWN_MSG, [["Switch to Puter", toPuter], ["Use Gemini key", toGemini], retryBtn()]); }
+            return errorBubble("The free guest coach couldn't answer" + (e && e.status ? " (error " + e.status + ")" : " (network error)") + ". Retry, or switch to Puter or your own Gemini key in Loadout.", [retryBtn(), ["Switch to Puter", toPuter], ["Use Gemini key", toGemini]]);
           }
           if (m === "puter" && isPuterAuth(e)) {
             return errorBubble(PUTER_AUTH_MSG + (inFrame ? " Open this page in its own tab for Puter sign-in." : ""), [["Sign in", function () { openSettings(); signIn(); }], ["Switch to Guest", toGuest]]);
           }
-          if (m === "puter") return errorBubble("Error: " + errInfo(e).msg, [["Switch to Guest", toGuest]]);
-          errorBubble("Error: " + errInfo(e).msg);
+          if (m === "puter") return errorBubble("Error: " + errInfo(e).msg, [retryBtn(), ["Switch to Guest", toGuest]]);
+          errorBubble("Error: " + errInfo(e).msg, [retryBtn(), ["Switch to Guest", toGuest]]);
         }
         function addCopy(el, text) {
           var t = document.createElement("div"); t.className = "x-msg__tools";
@@ -740,8 +844,8 @@
         }
 
         function callGemini() {
-          var key = $("apiKey").value.trim();
-          if (!key) return Promise.reject(new Error("Add a Gemini API key in settings first."));
+          var key = keys.gemini || $("apiKey").value.trim();
+          if (!key) return Promise.reject(new Error("Add a Gemini API key in Loadout first, or switch to Guest mode."));
           var body = {
             systemInstruction: { parts: [{ text: system() }] },
             contents: history.map(function (m) { return { role: m.role, parts: [{ text: m.text }] }; }),
@@ -765,12 +869,16 @@
         }
         function callGuest() {
           return fetch("https://text.pollinations.ai/", {
-            method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ messages: chatMessages() }),
+            method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ model: "openai-fast", messages: chatMessages() }),
           }).then(function (r) {
             return r.text().then(function (t) {
               if (!r.ok) {
                 var e = new Error("Guest error " + r.status);
-                e.status = r.status; e.body = t; e.kind = r.status === 402 || r.status === 429 ? "limit" : "guest";
+                e.status = r.status; e.body = t;
+                var limited = (r.status === 402 || r.status === 429) && /limit|wait|retry/i.test(t || "");
+                e.kind = limited ? "limit" : (r.status === 400 || r.status === 401 || r.status === 402 || r.status === 403) ? "down" : "guest";
+                var w = Number(r.headers.get("Retry-After")) || Number(((t || "").match(/(?:wait|after)\s+(\d+)\s*s/i) || [])[1]);
+                if (w) e.wait = Math.min(Math.round(w), 120);
                 throw e;
               }
               t = (t || "").trim();
@@ -826,6 +934,7 @@
           } catch (e) {
             el.remove();
             history.pop();
+            lastFailed = text;
             showError(e, m);
             if (m === "puter") renderAuth();
             feed("x-kill--err", [{ text: "Coach" }, { svg: KF_SKULL }, { text: "Connection" }]);
@@ -873,6 +982,10 @@
         $("openSide").addEventListener("click", function () { $("app").classList.add("is-open"); });
         $("closeSide").addEventListener("click", function () { $("app").classList.remove("is-open"); });
 
+        try {
+          var saved = JSON.parse(localStorage.getItem("cs2coach_squad") || "[]");
+          if (Array.isArray(saved)) { players = saved.filter(function (p) { return p && p.name; }).slice(0, 5); if (players.length) renderPlayers(); }
+        } catch (e) {}
         updateMode(); welcome();
       })();
     </script>
